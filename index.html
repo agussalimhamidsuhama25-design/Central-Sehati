@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Depot Central Sehati</title>
+<meta name="theme-color" content="#1f5fd6">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Depot">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif;}
+#box{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;background:#fff;}
+#app{width:100%;height:100%;border:0;display:block;}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1f5fd6;color:#fff;transition:opacity .3s;}
+#splash img{width:96px;height:96px;border-radius:22px;}#splash b{font-size:18px;}
+#off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#fff;color:#222;text-align:center;padding:24px;}
+#off button{padding:10px 20px;border:0;border-radius:10px;background:#1f5fd6;color:#fff;font-size:15px;}</style></head><body>
+<div id="box"><iframe id="app" title="Depot Central Sehati" allow="camera; geolocation; clipboard-write; fullscreen"></iframe></div>
+<div id="splash"><img src="icon-192.png" alt=""><b>Depot Central Sehati</b></div>
+<div id="off"><b>Tidak ada koneksi internet</b><span>Sambungkan perangkat ke internet, lalu coba lagi.</span><button onclick="muat()">Coba lagi</button></div>
+<script>
+var APP_URL="https://script.google.com/macros/s/AKfycbzdp7E9TiALNTqmDIy4tqOGlDK9CKyp4SWkf2Fbz85CAn16pvN6uQtxXpYLzFOKNwjY/exec";
+var f=document.getElementById("app"),sp=document.getElementById("splash"),off=document.getElementById("off");
+function muat(){
+ if(!navigator.onLine){off.style.display="flex";return;}
+ off.style.display="none";
+ var q=location.search?location.search.replace(/^\?/,""):"";
+ f.src=APP_URL+(q?(APP_URL.indexOf("?")>-1?"&":"?")+q:"");
+}
+f.addEventListener("load",function(){sp.style.opacity="0";setTimeout(function(){sp.style.display="none";},320);});
+window.addEventListener("online",function(){if(off.style.display==="flex")muat();});
+setTimeout(function(){sp.style.opacity="0";setTimeout(function(){sp.style.display="none";},320);},8000);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+muat();
+</script></body></html>

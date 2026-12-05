@@ -1,0 +1,19 @@
+PAKET PINTASAN LAYAR UTAMA - Depot Central Sehati
+
+Isi paket ini membuat aplikasi tampil di layar utama HP/desktop dengan ikon sendiri.
+Aplikasi aslinya tetap berjalan di Google Apps Script: https://script.google.com/macros/s/AKfycbzdp7E9TiALNTqmDIy4tqOGlDK9CKyp4SWkf2Fbz85CAn16pvN6uQtxXpYLzFOKNwjY/exec
+
+CARA PASANG (pilih salah satu tempat hosting gratis):
+1. Netlify Drop: buka app.netlify.com/drop, ekstrak ZIP ini, seret FOLDER hasil ekstrak ke halaman itu.
+   Cloudflare Pages atau GitHub Pages juga bisa: unggah semua file di folder ini ke akar situs.
+2. Salin alamat situs yang diberikan (harus https://).
+3. Buka alamat itu di HP/desktop, lalu:
+   - Android (Chrome): menu titik tiga > Instal aplikasi (atau Tambahkan ke layar utama).
+   - iPhone/iPad (Safari): tombol Bagikan > Tambah ke Layar Utama.
+   - Desktop (Chrome/Edge): ikon instal di kolom alamat, atau menu > Kirim/Simpan > Instal.
+4. Tempel alamat situs di menu Pengaturan Aplikasi > Alamat pintasan, agar mudah dibagikan ke karyawan dan pelanggan.
+
+CATATAN:
+- Agar aplikasi terbuka, penerapan web app Apps Script harus diatur "Siapa yang memiliki akses: Siapa saja".
+- Bila alamat /exec berubah (penerapan baru), buat paket ini lagi atau ubah APP_URL di index.html.
+- Ikon yang sudah terpasang di layar utama tidak berubah otomatis; hapus dan pasang ulang bila logo diganti.
